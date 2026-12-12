@@ -12,7 +12,7 @@ import json
 import sys
 from typing import Any
 
-from clickambassador import APIError, ClickAmbassador, InvalidRequestError
+from clickambassador import ClickAmbassador, ClickAmbassadorError, InvalidRequestError
 
 DRAFT: dict[str, Any] = {
     "name": "Quickstart clips (draft)",
@@ -73,5 +73,5 @@ if __name__ == "__main__":
     with ClickAmbassador() as ca:
         try:
             run(ca, write="--write" in sys.argv)
-        except APIError as error:
-            sys.exit(f"{error.code} ({error.status}): {error.message}")
+        except ClickAmbassadorError as error:  # an API error, no token, or no connection
+            sys.exit(f"{type(error).__name__}: {error}")

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import sys
 
-from clickambassador import NOT_GIVEN, APIError, ClickAmbassador
+from clickambassador import NOT_GIVEN, APIError, ClickAmbassador, ClickAmbassadorError
 
 
 def run(client: ClickAmbassador, write: bool = False, query: str | None = None) -> None:
@@ -53,5 +53,5 @@ if __name__ == "__main__":
     with ClickAmbassador() as ca:
         try:
             run(ca, write="--write" in sys.argv, query=q)
-        except APIError as error:
-            sys.exit(f"{error.code} ({error.status}): {error.message}")
+        except ClickAmbassadorError as error:  # an API error, no token, or no connection
+            sys.exit(f"{type(error).__name__}: {error}")
