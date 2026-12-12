@@ -130,8 +130,9 @@ function answer(method, url, headers, body, overrides) {
       ),
     };
   if (id === "me.get") {
-    data.data.scopes = ["*"];
-    if (token.startsWith("ca_cre_")) data.data.organization = null;
+    const creator = token.startsWith("ca_cre_");
+    Object.assign(data.data, { audience: creator ? "creator" : "business", scopes: ["*"], token: null });
+    if (creator) data.data.organization = null;
     else data.data.creator = null;
   }
   if (overrides?.[id]) data = overrides[id](data) ?? data;
