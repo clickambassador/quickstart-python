@@ -1,0 +1,38 @@
+[project]
+name = "clickambassador-quickstart-python"
+version = "0.1.0"
+description = "Click Ambassador quickstart for Python: a business script, a creator script and a tool-calling example on the official SDK"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Click Ambassador", email = "support@clickambassador.com" }]
+dependencies = [
+  # Once the SDK is on PyPI this becomes "clickambassador>=0.1,<0.2".
+  "clickambassador @ git+https://github.com/clickambassador/clickambassador-python@v0.1.0",
+]
+
+[project.optional-dependencies]
+# For tool_calling.py: the model that is handed the operations as tools.
+agent = ["anthropic>=2.20"]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.11"]
+
+[project.urls]
+Homepage = "https://clickambassador.com/developers"
+Repository = "https://github.com/clickambassador/quickstart-python"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

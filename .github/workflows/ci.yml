@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v7 # the mock API the tests run against
+        with:
+          node-version: 24
+      - run: pip install -e ".[agent,dev]"
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: mypy *.py tests
+      - name: Tests against the mock API, plus the public reads against the live API
+        run: python -m pytest -q
+        env:
+          LIVE: "1"
+      - name: The scripts run as documented (no token)
+        run: |
+          python public_marketplace.py
+          python tool_calling.py --list
