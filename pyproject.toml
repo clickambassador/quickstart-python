@@ -8,7 +8,7 @@ requires-python = ">=3.10"
 authors = [{ name = "Click Ambassador", email = "support@clickambassador.com" }]
 dependencies = [
   # Once the SDK is on PyPI this becomes "clickambassador>=0.1,<0.2".
-  "clickambassador @ git+https://github.com/clickambassador/clickambassador-python@v0.1.0",
+  "clickambassador @ git+https://github.com/clickambassador/clickambassador-python@v0.1.1",
 ]
 
 [project.optional-dependencies]

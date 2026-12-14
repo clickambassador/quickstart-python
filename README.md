@@ -36,7 +36,7 @@ python public_marketplace.py     # works right away, no token
 In your own project the only dependency is the SDK, installed from GitHub today:
 
 ```sh
-pip install git+https://github.com/clickambassador/clickambassador-python@v0.1.0
+pip install git+https://github.com/clickambassador/clickambassador-python@v0.1.1
 pip install clickambassador      # once published to PyPI
 ```
 
@@ -58,8 +58,8 @@ draft = client.campaigns.create(name="Summer clips", type="clipping", budget_cen
 client.campaigns.publish(draft.id, dry_run=True)  # validates, changes nothing
 ```
 
-A draft is invisible to creators and moves no money. `campaigns.create` itself has no dry run, which is why the script
-creates nothing without `--write`; the dry run is on `campaigns.publish`, where it tells you what is still missing.
+A draft is invisible to creators and moves no money. The script creates nothing without `--write`; `campaigns.create`
+has a dry run too, and the one on `campaigns.publish` tells you what is still missing.
 
 ## 60 seconds as a creator
 
