@@ -36,7 +36,7 @@ python public_marketplace.py     # works right away, no token
 In your own project the only dependency is the SDK, installed from GitHub today:
 
 ```sh
-pip install git+https://github.com/clickambassador/clickambassador-python@v0.1.1
+pip install git+https://github.com/clickambassador/clickambassador-python@v0.1.2
 pip install clickambassador      # once published to PyPI
 ```
 
